@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#137a53">
+  <meta name="description" content="NEXORA Health — personal food, calorie, water, exercise, sleep and wellness tracker.">
+  <title>NEXORA Health | Personal Wellness Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NEXORA Health home">
+        <span class="brand-mark">✳</span>
+        <span><strong>NEXORA</strong><small>HEALTH</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="food"><span>◉</span> Food & Calories</button>
+        <button class="nav-link" data-view="water"><span>◌</span> Water Tracker</button>
+        <button class="nav-link" data-view="exercise"><span>↗</span> Exercise</button>
+        <button class="nav-link" data-view="sleep"><span>☾</span> Sleep</button>
+        <button class="nav-link" data-view="routine"><span>◷</span> Daily Routine</button>
+        <button class="nav-link" data-view="body"><span>◎</span> Weight & BMI</button>
+        <button class="nav-link" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><span class="tip-icon">✦</span><b>Small steps, better health.</b><p>প্রতিদিনের ছোট অভ্যাসই দীর্ঘমেয়াদে বড় পরিবর্তন আনে।</p></div>
+        <button class="nav-link" id="exportSide"><span>⇩</span> Export my data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title"><span class="eyebrow">PERSONAL WELLNESS</span><b id="topDate">আজকের হিসাব</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span>আপনার ব্যক্তিগত ড্যাশবোর্ড</span><button class="avatar" title="NEXORA Health">N</button></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR HEALTH, YOUR PACE</div><h1>স্বাগতম NEXORA-তে <span>🌿</span></h1><p>আজকের স্বাস্থ্য-অভ্যাসগুলো এক নজরে দেখে নিন।</p></div><div class="date-chip" id="dateChip">Today</div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">♨</span><span class="stat-kicker">FOOD INTAKE</span></div><div class="stat-number" id="dashCalories">0 <small>kcal</small></div><div class="stat-foot"><span>দৈনিক ক্যালরি লক্ষ্য</span><b id="dashCalGoal">2,000 kcal</b></div><div class="track"><i id="dashCalBar"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">滴</span><span class="stat-kicker">WATER INTAKE</span></div><div class="stat-number" id="dashWater">0 <small>ml</small></div><div class="stat-foot"><span>দৈনিক পানির লক্ষ্য</span><b id="dashWaterGoal">2,000 ml</b></div><div class="track"><i id="dashWaterBar"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">↗</span><span class="stat-kicker">ACTIVITY</span></div><div class="stat-number" id="dashExercise">0 <small>min</small></div><div class="stat-foot"><span>আজকের ব্যায়াম</span><b id="dashExerciseHint">চলতে থাকুন</b></div><div class="track"><i id="dashExerciseBar"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">☾</span><span class="stat-kicker">LAST NIGHT SLEEP</span></div><div class="stat-number" id="dashSleep">— <small>hr</small></div><div class="stat-foot"><span>ঘুমের সময়</span><b id="dashSleepHint">এখনো যোগ হয়নি</b></div><div class="track"><i id="dashSleepBar"></i></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">DAILY OVERVIEW</span><h2>আজকের অগ্রগতি</h2></div><span class="live-pill"><i></i> Live summary</span></div><div class="overview-list" id="overviewList"></div></article>
+            <article class="panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">QUICK ACTIONS</span><h2>দ্রুত যোগ করুন</h2></div></div><div class="quick-grid"><button data-go="food"><span>＋</span><b>খাবার</b><small>Log a meal</small></button><button data-go="water"><span>＋</span><b>পানি</b><small>Log water</small></button><button data-go="exercise"><span>＋</span><b>ব্যায়াম</b><small>Log activity</small></button><button data-go="sleep"><span>＋</span><b>ঘুম</b><small>Log sleep</small></button></div></article>
+          </div>
+          <div class="bottom-grid"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">TODAY'S MEALS</span><h2>সাম্প্রতিক খাবার</h2></div><button class="text-btn" data-go="food">সব দেখুন →</button></div><div id="recentFoods" class="simple-list"></div></article><article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR ROUTINE</span><h2>আজকের রুটিন</h2></div><button class="text-btn" data-go="routine">রুটিন →</button></div><div id="miniRoutine" class="simple-list"></div></article></div>
+        </section>
+
+        <section class="view" id="view-food">
+          <div class="page-heading"><div><span class="eyebrow">NUTRITION TRACKING</span><h1>Food & Calories</h1><p>খাবারের পরিমাণ ও ক্যালরি ট্র্যাক করুন।</p></div></div>
+          <div class="two-col"><article class="panel"><div class="panel-heading"><div><h2>খাবার যোগ করুন</h2><p>খাবারের নাম লিখে তালিকা থেকে নির্বাচন করুন অথবা নিজের ক্যালরি দিন।</p></div></div>
+            <form id="foodForm" class="form-grid">
+              <label class="field full">খাবারের নাম / Food name<input id="foodName" list="foodSuggestions" placeholder="যেমন: সাদা ভাত" required><datalist id="foodSuggestions"></datalist></label>
+              <label class="field">পরিমাণ / Quantity<input id="foodQty" type="number" min="0.1" step="0.1" value="1" required></label>
+              <label class="field">একক / Unit<select id="foodUnit"><option value="portion">পরিবেশন / portion</option><option value="100g">১০০ গ্রাম / 100g</option><option value="piece">টি / piece</option><option value="cup">কাপ / cup</option></select></label>
+              <label class="field full">ক্যালরি / kcal <span class="optional">ঐচ্ছিক — না দিলে পরিচিত খাবারের জন্য অটো হিসাব হবে</span><input id="foodKcal" type="number" min="0" step="1" placeholder="যেমন: 130"></label>
+              <button class="btn-primary full" type="submit">＋ খাবার যোগ করুন</button>
+            </form><div class="helper-note">ক্যালরি মান খাবারের ধরন, রান্নার পদ্ধতি ও পরিমাণ অনুযায়ী পরিবর্তিত হয়। অটো মানগুলো আনুমানিক।</div>
+          </article>
+          <article class="panel target-panel"><span class="eyebrow">DAILY TARGET</span><h2>ক্যালরি লক্ষ্য</h2><div class="target-number" id="foodTotal">0 <small>kcal</small></div><div class="track large"><i id="foodProgress"></i></div><div class="target-caption" id="foodRemaining">লক্ষ্যের বাকি হিসাব</div><label class="field">দৈনিক লক্ষ্য (kcal)<input type="number" id="calGoalInput" min="1" value="2000"></label><button class="btn-secondary" id="saveCalGoal">লক্ষ্য সংরক্ষণ</button></article></div>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>আজকের খাবারের তালিকা</h2><p id="foodCount">০টি খাবার</p></div><span class="today-label">TODAY</span></div><div id="foodEntries" class="entry-list"></div></article>
+        </section>
+
+        <section class="view" id="view-water">
+          <div class="page-heading"><div><span class="eyebrow">HYDRATION</span><h1>Water Tracker</h1><p>সারাদিনে কতটুকু পানি পান করছেন তা লিখে রাখুন।</p></div></div>
+          <div class="two-col"><article class="panel water-panel"><span class="eyebrow">TODAY'S WATER</span><div class="water-big" id="waterTotal">0 <small>ml</small></div><div class="track large"><i id="waterProgress"></i></div><div class="target-caption" id="waterCaption">দৈনিক লক্ষ্যের অগ্রগতি</div><div class="water-buttons"><button data-water="150">+১৫০ ml</button><button data-water="250">+২৫০ ml</button><button data-water="500">+৫০০ ml</button></div><form id="customWaterForm" class="inline-form"><input id="customWater" type="number" min="1" placeholder="নিজের পরিমাণ (ml)"><button class="btn-primary">যোগ করুন</button></form></article>
+          <article class="panel"><h2>পানির লক্ষ্য</h2><p class="panel-desc">আপনার দৈনিক পানির লক্ষ্য নির্ধারণ করুন।</p><label class="field">লক্ষ্য (ml)<input type="number" id="waterGoalInput" min="1" value="2000"></label><button class="btn-secondary" id="saveWaterGoal">লক্ষ্য সংরক্ষণ</button><div class="helper-note">পানির প্রয়োজন বয়স, আবহাওয়া, কাজ ও স্বাস্থ্যের ওপর নির্ভর করে। চিকিৎসকের নির্দেশ থাকলে সেটিই অনুসরণ করুন।</div></article></div>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>পানি পানের ইতিহাস</h2><p>আজকের সব এন্ট্রি</p></div></div><div id="waterEntries" class="entry-list"></div></article>
+        </section>
+
+        <section class="view" id="view-exercise">
+          <div class="page-heading"><div><span class="eyebrow">MOVE MORE</span><h1>Exercise Tracker</h1><p>আপনার দৈনিক শারীরিক কার্যক্রম সংরক্ষণ করুন।</p></div></div>
+          <article class="panel"><form id="exerciseForm" class="form-grid"><label class="field">ব্যায়ামের ধরন<select id="exerciseName"><option>হাঁটা / Walking</option><option>দৌড় / Running</option><option>সাইক্লিং / Cycling</option><option>জিম / Gym</option><option>যোগব্যায়াম / Yoga</option><option>সাঁতার / Swimming</option><option>অন্যান্য / Other</option></select></label><label class="field">সময় (মিনিট)<input type="number" id="exerciseMinutes" min="1" placeholder="৩০" required></label><button class="btn-primary full">＋ ব্যায়াম যোগ করুন</button></form></article>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>আজকের ব্যায়াম</h2><p id="exerciseSummary">মোট ০ মিনিট</p></div></div><div id="exerciseEntries" class="entry-list"></div></article>
+        </section>
+
+        <section class="view" id="view-sleep">
+          <div class="page-heading"><div><span class="eyebrow">REST & RECOVERY</span><h1>Sleep Tracker</h1><p>ঘুমানোর ও ঘুম থেকে ওঠার সময় লিখুন।</p></div></div>
+          <article class="panel sleep-panel"><div class="sleep-art">☾</div><form id="sleepForm" class="form-grid"><label class="field">ঘুমানোর সময়<input type="time" id="sleepStart" value="00:00" required></label><label class="field">ঘুম থেকে ওঠার সময়<input type="time" id="sleepEnd" value="07:00" required></label><button class="btn-primary full">ঘুমের হিসাব সংরক্ষণ</button></form><div class="sleep-result"><span class="eyebrow">TOTAL SLEEP</span><div id="sleepTotal">— <small>hours</small></div><p id="sleepMessage">ঘুমের সময় সংরক্ষণ করলে এখানে দেখাবে।</p></div></article>
+          <div class="helper-note">প্রাপ্তবয়স্কদের সাধারণত ৭–৯ ঘণ্টা ঘুমের পরামর্শ দেওয়া হয়। ব্যক্তিভেদে প্রয়োজন ভিন্ন হতে পারে।</div>
+        </section>
+
+        <section class="view" id="view-routine">
+          <div class="page-heading"><div><span class="eyebrow">PLAN YOUR DAY</span><h1>Daily Routine</h1><p>আপনার দৈনিক কাজের সময়সূচি সাজিয়ে রাখুন।</p></div></div>
+          <article class="panel"><form id="routineForm" class="form-grid"><label class="field">সময় / Time<input type="time" id="routineTime" required></label><label class="field">কাজ / Activity<input id="routineTask" placeholder="যেমন: সকালের নাস্তা" required></label><button class="btn-primary full">＋ রুটিন যোগ করুন</button></form><div class="entry-list routine-entries" id="routineEntries"></div></article>
+        </section>
+
+        <section class="view" id="view-body">
+          <div class="page-heading"><div><span class="eyebrow">BODY METRICS</span><h1>Weight & BMI</h1><p>ওজনের পরিবর্তন সংরক্ষণ করুন এবং BMI হিসাব করুন।</p></div></div>
+          <div class="two-col"><article class="panel"><h2>ওজন সংরক্ষণ</h2><form id="weightForm" class="form-grid"><label class="field">ওজন (kg)<input type="number" id="weightValue" min="1" step="0.1" placeholder="যেমন: ৬৫" required></label><label class="field">উচ্চতা (cm)<input type="number" id="heightValue" min="1" step="0.1" placeholder="যেমন: ১৭৩" required></label><button class="btn-primary full">ওজন সংরক্ষণ</button></form></article><article class="panel bmi-panel"><span class="eyebrow">BODY MASS INDEX</span><div class="bmi-value" id="bmiValue">—</div><div class="bmi-status" id="bmiStatus">ওজন ও উচ্চতা যোগ করুন</div><p class="panel-desc">BMI = ওজন (kg) ÷ উচ্চতা² (m)</p></article></div>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>ওজনের ইতিহাস</h2><p>আপনার সংরক্ষিত রেকর্ড</p></div></div><div id="weightEntries" class="entry-list"></div></article>
+          <div class="helper-note">BMI একটি সাধারণ screening measure; এটি একা স্বাস্থ্য নির্ণয় করে না। শিশু-কিশোরদের ক্ষেত্রে প্রাপ্তবয়স্কদের BMI সীমা প্রযোজ্য নয়।</div>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading"><div><span class="eyebrow">YOUR CONSISTENCY</span><h1>Weekly & Monthly Reports</h1><p>আপনার সংরক্ষিত ডেটার সারাংশ দেখুন।</p></div><button class="btn-secondary" id="exportBtn">⇩ ডেটা ডাউনলোড</button></div>
+          <div class="stats-grid report-stats"><article class="stat-card"><span class="stat-kicker">7-DAY AVG. CALORIES</span><div class="stat-number" id="reportCalories">0 <small>kcal</small></div></article><article class="stat-card"><span class="stat-kicker">7-DAY AVG. WATER</span><div class="stat-number" id="reportWater">0 <small>ml</small></div></article><article class="stat-card"><span class="stat-kicker">7-DAY EXERCISE</span><div class="stat-number" id="reportExercise">0 <small>min</small></div></article><article class="stat-card"><span class="stat-kicker">TRACKED DAYS THIS MONTH</span><div class="stat-number" id="reportDays">0</div></article></div>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>শেষ ৭ দিনের রিপোর্ট</h2><p>প্রতিদিনের সারাংশ</p></div></div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>ক্যালরি</th><th>পানি</th><th>ব্যায়াম</th><th>ঘুম</th></tr></thead><tbody id="reportRows"></tbody></table></div></article>
+          <article class="panel list-panel"><div class="panel-heading"><div><h2>এই মাসের সারাংশ</h2><p id="monthLabel">চলতি মাস</p></div></div><div id="monthSummary" class="overview-list"></div></article>
+        </section>
+
+        <footer class="footer"><b>NEXORA Health</b><span>Track Better. Live Healthier.</span><span>Your data stays in this browser on this device.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
