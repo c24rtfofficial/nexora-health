@@ -32,3 +32,4 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 - This is a wellness tracking tool, not a medical device or substitute for professional medical advice.
 - Food calorie estimates are approximate. For foods not in the built-in list, enter the kcal value from a reliable nutrition label or source.
 - BMI is a screening measure and is not a diagnosis.
+NEXORA Health - Website Deployment
